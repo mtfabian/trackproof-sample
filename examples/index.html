@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trackproof sample</title>
+<style>
+  body { margin: 0; font: 16px/1.5 Helvetica, Arial, sans-serif; background: #e7e4df; color: #191919; }
+  main { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+  h1 { margin: 0 0 4px; font-size: 32px; }
+  .lede { margin: 0 0 24px; color: #5f5a54; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  article { background: #fff; border: 1px solid #d6d1ca; border-radius: 14px; padding: 18px; }
+  article h2 { margin: 0; font-size: 19px; }
+  .meta { font-size: 13px; color: #5f5a54; }
+  .radar svg { width: 100%; height: auto; display: block; }
+  .bullet { background: #f3f1ed; border-radius: 10px; padding: 10px 12px; font-weight: 500; }
+  .legend { font-size: 13px; color: #5f5a54; }
+  footer { margin-top: 28px; font-size: 13px; color: #5f5a54; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trackproof sample</h1>
+  <p class="lede">Your career track: proven, vetted and backed. Three illustrative projects, scored and drawn with <code>src/scoring.js</code> and <code>src/radar.js</code>.</p>
+  <p class="legend">Solid line: contribution (impact). Dashed line: effort (time).</p>
+  <div class="grid" id="out"></div>
+  <footer>Sample data is illustrative. Verbs come from the List of Action Verbs for Competency Statements — adapted from the 2019 Professional Development Workbook for Work Study Students developed by Career Exploration &amp; Education, University of Toronto; list of verbs adapted from http://careernetwork.msu.edu/resources-tools/resumes/action-verbs.html</footer>
+</main>
+<script src="../src/scoring.js"></script>
+<script src="../src/radar.js"></script>
+<script>
+{
+  const S = Trackproof.scoring;
+  // Small excerpt of the skill families used in this sample (full list: see footer credit).
+  const FAMILY = { persuaded: 'Communication', wrote: 'Communication', publicized: 'Communication', presented: 'Communication',
+    coordinated: 'Initiative', implemented: 'Initiative', planned: 'Organization', solved: 'Problem solving', trained: 'Leadership',
+    analyzed: 'Analytical', synthesized: 'Analytical', recommended: 'Analytical', forecasted: 'Analytical' };
+  const ENABLING = new Set(['coordinated', 'planned']);
+
+  const projects = [
+    { name: 'Brand relaunch campaign', meta: 'Retail · Communications lead · 3–6 months',
+      result: 'a four-channel brand relaunch that lifted campaign engagement 32% in its first quarter',
+      verbs: ['persuaded', 'wrote', 'publicized', 'coordinated', 'presented'],
+      effort: { persuaded: 3, wrote: 4, publicized: 3, coordinated: 5, presented: 2 },
+      alloc: { 'Your view': { persuaded: 30, wrote: 25, publicized: 20, coordinated: 15, presented: 10 },
+               'Lead': { persuaded: 30, wrote: 20, publicized: 20, coordinated: 20, presented: 10 } },
+      checks: { persuaded: { need: 'Essential' }, wrote: { need: 'Essential' } } },
+    { name: 'CRM migration rollout', meta: 'Finance · Project manager · 6–12 months',
+      result: 'a CRM migration for 120 users across 3 teams, delivered two weeks ahead of schedule',
+      verbs: ['planned', 'coordinated', 'solved', 'implemented', 'trained'],
+      effort: { planned: 4, coordinated: 5, solved: 3, implemented: 4, trained: 3 },
+      alloc: { 'Your view': { planned: 15, coordinated: 20, solved: 25, implemented: 25, trained: 15 } },
+      checks: { solved: { need: 'Essential' }, implemented: { need: 'Essential' } } },
+    { name: 'Market entry strategy', meta: 'Tech · Strategy consultant · 1–3 months',
+      result: 'a market entry case that secured board approval for a new regional office',
+      verbs: ['analyzed', 'synthesized', 'recommended', 'forecasted', 'presented'],
+      effort: { analyzed: 5, synthesized: 3, recommended: 2, forecasted: 4, presented: 2 },
+      alloc: { 'Your view': { analyzed: 30, synthesized: 15, recommended: 25, forecasted: 15, presented: 15 } },
+      checks: { analyzed: { need: 'Essential' }, recommended: { need: 'Essential' } } }
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('out').innerHTML = projects.map(p => {
+    const svg = Trackproof.radar(p.verbs, [
+      { values: S.effortShare(p), color: '#5f5a54', dashed: true },
+      { values: S.contribution(p, ENABLING), color: '#257de0' }
+    ]);
+    const families = [...new Set(p.verbs.map(v => FAMILY[v] || 'Other'))].join(', ');
+    return `<article><h2>${esc(p.name)}</h2><div class="meta">${esc(p.meta)}</div>
+      <div class="radar">${svg}</div>
+      <div class="meta">Skill families: ${esc(families)}</div>
+      <p class="bullet">${esc(S.cvBullet(p, ENABLING))}</p></article>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
