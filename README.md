@@ -9,7 +9,25 @@ This repository is a **sample**: the scoring method and the radar chart, with th
 ![Trackproof radar card](docs/radar-card.png)
 
 ## Why I built it
-The idea sat in my drafts from the early 2020s as a portfolio visual for showing how my work split across a project. It was once turned down as a content plan for an agency's portfolio creative direction. In 2026, while rebuilding my portfolio during my job search, I built it as a tool for myself. Then I realized many people share the same problem: a 1–2 page CV can't show the range of people who take on many roles in one project.
+The idea had been sitting in my drafts since the early 2020s. It originally started as a portfolio visual to show how my work was distributed across a project. I never got around to bringing it to life, perhaps because I dreaded having to illustrate it in Photoshop or simply couldn't find the right tool or website to create the radar chart I had in mind. Eventually, it remained nothing more than a footnote and a planned improvement to my portfolio.
+
+Still, I knew the idea had potential, so I pitched it. At one point, I even proposed it as part of an agency's portfolio creative direction and content plan, but it was turned down. Understandably, it was considered a painstaking visual to develop and put together.
+
+Now, in December 2026, while in the middle of my job search, I find it increasingly disconcerting to follow the most common job-hunting advice online: let AI make your CV ATS-friendly, tailor it to every job description, and keep refining it to meet employers' expectations.
+
+Somewhere in the process of constantly adjusting my CV to fit each role, I began to feel that my actual value was being diminished, reduced to whatever could fit the mold. In trying so hard to become the ideal candidate on paper, I felt I was losing sight of the full range of what I could actually bring to the table.
+
+So, while rebuilding my portfolio during my 2026 job search, I decided to approach it differently. Instead of making it solely a tool to market myself to potential employers, I built something that could also help me understand and articulate my own value.
+
+Then I realized I wasn't alone in this. Many people face the same challenge: a one- or two-page CV can hardly capture the full range of skills, responsibilities, and contributions of someone who wears multiple hats within a single project.
+
+And thus, Trackproof was born.
+
+In a moment of hyperfocus, driven by the desire to quantify my own contributions and better understand the value I bring to every project, I found myself diving into product development, UI, and UX to finally bring this long-standing idea to life.
+
+Trackproof is my first tool built through vibecoding, and my first attempt at turning an idea that's lived in my drafts for years into something tangible and accessible on the internet.
+
+I genuinely believe there's value in what I've built, not just for myself but for others who struggle to see the full extent of what they bring to the table. I hope others find it useful, too.
 
 Read the full case study: [link to your portfolio case study]
 
